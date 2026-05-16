@@ -1,59 +1,261 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Aes-archive
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+نظام أرشفة وإدارة المشاريع مبني باستخدام **Laravel + Vite + MySQL (XAMPP)**، يهدف إلى إدارة بيانات المشاريع بشكل احترافي مع نظام تسجيل دخول، إشعارات، وإدارة صور المشاريع.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📌 التقنيات المستخدمة
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* PHP Laravel
+* Vite
+* MySQL
+* XAMPP
+* Bootstrap / Tailwind CSS
+* JavaScript
+* AJAX
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## ⚙️ متطلبات التشغيل
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+قبل تشغيل المشروع تأكد من تثبيت:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* PHP 8+
+* Composer
+* Node.js & NPM
+* XAMPP
+* MySQL
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🚀 طريقة التثبيت والتشغيل
 
-### Premium Partners
+### 1️⃣ استنساخ المشروع
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+git clone https://github.com/your-username/Aes-archive.git
+```
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2️⃣ الدخول إلى المشروع
 
-## Code of Conduct
+```bash
+cd Aes-archive
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+### 3️⃣ تثبيت حزم Laravel
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+composer install
+```
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 4️⃣ تثبيت حزم Vite
+
+```bash
+npm install
+```
+
+---
+
+### 5️⃣ إنشاء ملف البيئة
+
+```bash
+cp .env.example .env
+```
+
+---
+
+### 6️⃣ إنشاء مفتاح التطبيق
+
+```bash
+php artisan key:generate
+```
+
+---
+
+### 7️⃣ إعداد قاعدة البيانات
+
+قم بإنشاء قاعدة بيانات جديدة داخل MySQL ثم عدل بيانات الاتصال داخل ملف `.env`
+
+```env
+DB_DATABASE=aes_archive
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+---
+
+### 8️⃣ تشغيل قاعدة بيانات
+
+```bash
+php artisan migrate
+```
+
+---
+
+### 9️⃣ تشغيل المشروع
+
+```bash
+php artisan serve
+```
+
+---
+
+### 🔟 تشغيل Vite
+
+```bash
+npm run dev
+```
+
+---
+
+# 🔐 نظام تسجيل الدخول
+
+يوفر المشروع:
+
+* تسجيل الدخول باستخدام:
+
+  * اسم المستخدم
+  * كلمة المرور
+* تسجيل تاريخ ووقت دخول المستخدم
+* إشعارات عند تسجيل الدخول
+
+---
+
+# 📊 لوحة التحكم
+
+تحتوي لوحة التحكم على:
+
+* عدد البيانات المدخلة
+* عدد المشاريع
+* سجل تسجيل الدخول
+* عرض تفاعلي للتاريخ 
+* إشعارات المشاريع المنتهية أو القريبة من الانتهاء
+
+---
+
+# 📁 إدارة بيانات المشاريع
+
+يوفر النظام صفحة خاصة لإدارة المشاريع تحتوي على:
+
+## العمليات المتوفرة
+
+* إضافة مشروع
+* تعديل مشروع
+* حذف مشروع
+* عرض جميع المشاريع
+* عرض مشروع بشكل فردي
+
+---
+
+## بيانات المشروع
+
+كل مشروع يحتوي على:
+
+| الحقل           | الوصف                |
+| --------------- | -------------------- |
+| الرقم التسلسلي  | رقم تلقائي           |
+| اسم المشروع     | اسم المشروع          |
+| الجهة المستلمة  | الجهة المسؤولة       |
+| تاريخ البدء     | تاريخ بداية المشروع  |
+| تاريخ الانتهاء  | تاريخ انتهاء المشروع |
+| القيمة          | قيمة المشروع         |
+| التفاصيل        | وصف المشروع          |
+| الصور           | صور المشروع          |
+| ملاحظات المبرمج | ملاحظات خاصة         |
+
+---
+
+# 🖼️ نظام الصور
+
+عند رفع صور المشروع يقوم النظام بـ:
+
+1. إنشاء مجلد داخل القرص `C`
+2. إنشاء مجلد باسم المنظومة
+3. إنشاء مجلد باسم المشروع
+4. حفظ الصور داخل مجلد المشروع
+5. حفظ روابط الصور داخل قاعدة البيانات
+6. عرض الصور داخل صفحة المشروع الفردية
+
+### مثال لمسار التخزين
+
+```bash
+C:\Aes-archive\Project-Name\
+```
+
+---
+
+# ✨ التأثيرات والتفاعل
+
+يحتوي المشروع على تأثيرات تفاعلية عند:
+
+* إضافة البيانات
+* تعديل البيانات
+* حذف البيانات
+* عرض المشروع
+
+باستخدام:
+
+* AJAX
+* Toast Notifications
+* Animations
+
+---
+
+# 🔔 نظام الإشعارات
+
+يدعم المشروع إشعارات خاصة بـ:
+
+* اقتراب تاريخ انتهاء المشروع
+* انتهاء المشروع
+* تسجيل دخول المستخدمين
+
+---
+
+# 📂 هيكلة المشروع
+
+```bash
+app/
+database/
+public/
+resources/
+routes/
+storage/
+```
+
+---
+
+# 🔒 الأمان
+
+* حماية الصفحات باستخدام Authentication
+* تشفير كلمات المرور
+* التحقق من البيانات المدخلة
+* حماية الطلبات باستخدام CSRF
+
+---
+
+# 📸 صفحات النظام
+
+* صفحة تسجيل الدخول
+* صفحة إنشاء حساب
+* لوحة التحكم
+* صفحة إدارة المشاريع
+* صفحة عرض المشروع الفردي
+* صفحة الإشعارات
+
+---
+
+# 👨‍💻 المطور
+
+تم تطوير المشروع بواسطة فريق أو مطور نظام **Aes-archive**.
+
+---
+
+# 📜 الترخيص
+
+هذا المشروع مخصص للاستخدام الداخلي أو التعليمي.
